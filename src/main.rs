@@ -1,12 +1,9 @@
-use std::{
-    fs::File,
-    io::{self, BufRead, BufReader, IsTerminal},
-    path::PathBuf,
-};
+use std::io::{self, BufReader};
 
 use clap::{Parser, ValueEnum};
 
 mod day1;
+mod day2;
 
 #[derive(Clone, Debug, ValueEnum)]
 enum Solver {
@@ -66,36 +63,20 @@ enum Solver {
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
 struct Args {
-    /// Input filename
-    #[arg(default_value = "-")]
-    input: PathBuf,
-
     /// Which solver to use
-    #[arg(short)]
     solver: Solver,
 }
 
 fn main() {
     let args = Args::parse();
 
-    let reader: Box<dyn BufRead> = match args.input.to_str() {
-        Some("-") => {
-            if io::stdin().is_terminal() {
-                panic!("No input file provided and nothing piped to stdin.");
-            }
-            Box::new(BufReader::new(io::stdin().lock()))
-        }
-        _ => {
-            let file = File::open(&args.input).unwrap_or_else(|err| {
-                panic!("Could not open {}: {}", args.input.display(), err);
-            });
-            Box::new(BufReader::new(file))
-        }
-    };
+    let reader = BufReader::new(io::stdin().lock());
 
     match args.solver {
         Solver::Day1Part1 => day1::solve_part1(reader),
         Solver::Day1Part2 => day1::solve_part2(reader),
+        Solver::Day2Part1 => day2::solve_part1(reader),
+        Solver::Day2Part2 => day2::solve_part2(reader),
         _ => panic!("unimplemented"),
     }
 }
