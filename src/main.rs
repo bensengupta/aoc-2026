@@ -4,6 +4,9 @@ use clap::{Parser, ValueEnum};
 
 mod day1;
 mod day2;
+mod day3;
+mod day4;
+mod day5;
 
 #[derive(Clone, Debug, ValueEnum)]
 enum Solver {
@@ -77,6 +80,12 @@ fn main() {
         Solver::Day1Part2 => day1::solve_part2(reader),
         Solver::Day2Part1 => day2::solve_part1(reader),
         Solver::Day2Part2 => day2::solve_part2(reader),
+        Solver::Day3Part1 => day3::solve_part1(reader),
+        Solver::Day3Part2 => day3::solve_part2(reader),
+        Solver::Day4Part1 => day4::solve_part1(reader),
+        Solver::Day4Part2 => day4::solve_part2(reader),
+        Solver::Day5Part1 => day5::solve_part1(reader),
+        Solver::Day5Part2 => day5::solve_part2(reader),
         _ => panic!("unimplemented"),
     }
 }
